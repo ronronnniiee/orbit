@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Implement authentication UI (landing page, sign-up page, sign-in page) and the signup server action that creates users with hashed passwords. Implement the auth layout group.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create app/(auth)/layout.tsx - centered layout for auth pages with minimal styling",
     "Create app/(auth)/login/page.tsx - login form with email/password fields, submit calls signIn('credentials'), link to signup, error handling for invalid credentials",
