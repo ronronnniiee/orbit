@@ -1,0 +1,40 @@
+{
+  "id": "FEAT-001",
+  "type": "docs",
+  "description": "Produce a comprehensive QA audit report (QA_AUDIT_REPORT.md) based on static code analysis of the entire Orbit codebase. The report must follow the exact deliverable format specified in the user requirements: QA Summary, Bug Report Table, Detailed Bug Reports, UX Improvement Suggestions, Security Findings, Accessibility Findings, Performance Findings, Production Readiness Score, and Final Recommendation.",
+  "status": "completed",
+  "steps": [
+    "Analyze all server actions in lib/actions/ for security vulnerabilities: missing input validation, missing length limits, SQL injection vectors, missing authorization checks, missing error handling, rate limiting absence",
+    "Analyze authentication system (auth.ts, auth.config.ts, middleware.ts, lib/actions/auth.ts) for: weak password policy (only 6 chars), missing brute force protection, missing CSRF protection, session management issues, missing password reset flow, no account lockout",
+    "Analyze all form components for validation gaps: login page, signup page, create workspace dialog, create task dialog, edit task dialog, create document button. Check for missing client-side validation, XSS vulnerability via unsanitized inputs, missing maxLength on inputs",
+    "Analyze UI components for accessibility issues: missing ARIA labels on interactive elements, missing focus management in modals/dialogs, keyboard navigation gaps in kanban board drag-and-drop, missing alt text, color contrast issues, missing role attributes",
+    "Analyze responsive design and UI/UX issues: task list view fixed grid columns that will break on mobile, sidebar not collapsible on mobile, missing loading states, missing error boundaries, calendar view overflow on small screens",
+    "Analyze the Tiptap editor for: XSS via document content (JSON.parse without sanitization), auto-save race conditions, missing error handling on save failures, missing offline support",
+    "Analyze performance concerns: N+1 query potential in dashboard, missing pagination on documents/tasks lists, large workspace member lists, missing React.memo on frequently re-rendered components, missing image optimization",
+    "Analyze edge cases: double-click on buttons without debouncing, concurrent edit conflicts on documents, missing optimistic update rollback error messages to user, browser back/forward behavior after form submissions, missing confirmation before navigation with unsaved changes (only beforeunload handled)",
+    "Analyze cross-page consistency issues: workspace role displayed differently (capitalized vs lowercase) across pages, missing active state on nav links in workspace layout, no breadcrumbs, inconsistent empty states",
+    "Write the complete QA_AUDIT_REPORT.md file at the repository root with all findings organized per the required deliverable format"
+  ],
+  "acceptance_criteria": [
+    "QA_AUDIT_REPORT.md exists at the repository root",
+    "Report contains QA Summary section with counts of pages tested, tests executed, passed/failed/blocked",
+    "Report contains Bug Report Table in the specified markdown table format with ID, Severity, Priority, Component, Description columns",
+    "Report contains Detailed Bug Reports section with each bug having Title, Description, Steps to Reproduce, Expected Result, Actual Result, and Suggested Fix",
+    "Report contains UX Improvement Suggestions section",
+    "Report contains Security Findings section",
+    "Report contains Accessibility Findings section",
+    "Report contains Performance Findings section",
+    "Report contains Production Readiness Score (0-100)",
+    "Report contains Final Recommendation (one of: Ready for Production, Ready with Minor Fixes, Needs Major Fixes, Do Not Release)",
+    "Each bug has Severity (Critical/High/Medium/Low) and Priority (P0/P1/P2/P3)",
+    "Report identifies at least 20 distinct issues across all categories",
+    "Report is exhaustive - covers security, accessibility, performance, UX, validation, edge cases, and cross-page consistency"
+  ],
+  "verification": [
+    "Confirm QA_AUDIT_REPORT.md exists: ls /projects/sandbox/orbit/QA_AUDIT_REPORT.md",
+    "Confirm report has all required sections: grep for 'QA Summary', 'Bug Report Table', 'Detailed Bug Reports', 'UX Improvement', 'Security Findings', 'Accessibility Findings', 'Performance Findings', 'Production Readiness Score', 'Final Recommendation'",
+    "Confirm report has proper bug report format: grep for 'Severity:', 'Priority:', 'Steps to Reproduce', 'Expected Result', 'Actual Result', 'Suggested Fix'"
+  ],
+  "blocked_reason": null,
+  "findings": "Report written successfully with 38 distinct bugs across 9 required sections. All acceptance criteria met. File is 1083 lines covering security (3 critical, 5 high), accessibility (7 findings), performance (6 findings), UX (10 suggestions), and edge cases."
+}
