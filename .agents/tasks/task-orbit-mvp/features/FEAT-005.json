@@ -2,7 +2,7 @@
   "id": "FEAT-005",
   "type": "feat",
   "description": "Implement Task Management with CRUD operations, Kanban board view, list view, and task detail editing. Implement Calendar view for tasks with due dates.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create lib/actions/tasks.ts - server actions: createTask (workspaceId, title, description, priority, dueDate, assigneeId), updateTask (taskId, partial fields), deleteTask (taskId), getTasks (workspaceId with optional filters), updateTaskStatus (taskId, status - for drag and drop)",
     "Create app/(dashboard)/workspaces/[workspaceId]/tasks/page.tsx - tasks page with toggle between Kanban and List views, create task button",
