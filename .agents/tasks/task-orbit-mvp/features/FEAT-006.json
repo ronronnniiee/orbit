@@ -1,0 +1,26 @@
+{
+  "id": "FEAT-006",
+  "type": "fix",
+  "description": "Address code review findings: auto-save data loss on navigation, missing email validation on signup, workspace overview missing access check, Kanban drop lacking optimistic UI.",
+  "status": "in_progress",
+  "steps": [
+    "Fix auto-save data loss: modify tiptap-editor.tsx to flush pending saves on component unmount and add beforeunload listener",
+    "Add email format validation in signUp server action in lib/actions/auth.ts",
+    "Add membership verification in workspace overview page [workspaceId]/page.tsx",
+    "Add optimistic local state update in kanban-board.tsx handleDrop before awaiting server action"
+  ],
+  "acceptance_criteria": [
+    "Auto-save flushes pending content on component unmount instead of canceling",
+    "beforeunload event warns user if there are unsaved changes",
+    "signUp rejects invalid email formats with a user-friendly error",
+    "Workspace overview page verifies membership before rendering",
+    "Kanban board immediately moves card to new column on drop, reverts on error",
+    "npm run build passes",
+    "npm run lint passes"
+  ],
+  "verification": [
+    "Run: export NVM_DIR=/root/.nvm && . $NVM_DIR/nvm.sh && nvm use 22 && cd /projects/sandbox/orbit && npm run build && npm run lint"
+  ],
+  "blocked_reason": null,
+  "findings": null
+}

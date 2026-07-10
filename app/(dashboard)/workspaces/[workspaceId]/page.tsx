@@ -23,6 +23,20 @@ export default async function WorkspacePage({ params }: WorkspacePageProps) {
     redirect("/login");
   }
 
+  // Verify workspace membership before allowing access
+  const membership = await prisma.workspaceMember.findUnique({
+    where: {
+      workspaceId_userId: {
+        workspaceId,
+        userId: session.user.id,
+      },
+    },
+  });
+
+  if (!membership) {
+    redirect("/dashboard");
+  }
+
   const workspace = await prisma.workspace.findUnique({
     where: { id: workspaceId },
     include: {

@@ -20,6 +20,12 @@ export function KanbanBoard({ tasks, onEditTask }: KanbanBoardProps) {
   const [dragOverColumn, setDragOverColumn] = React.useState<string | null>(
     null
   );
+  const [localTasks, setLocalTasks] = React.useState<TaskData[]>(tasks);
+
+  // Keep local tasks in sync when server-provided tasks change
+  React.useEffect(() => {
+    setLocalTasks(tasks);
+  }, [tasks]);
 
   function handleDragStart(e: React.DragEvent, task: TaskData) {
     e.dataTransfer.setData("text/plain", task.id);
@@ -43,16 +49,26 @@ export function KanbanBoard({ tasks, onEditTask }: KanbanBoardProps) {
     const taskId = e.dataTransfer.getData("text/plain");
     if (!taskId) return;
 
-    const task = tasks.find((t) => t.id === taskId);
+    const task = localTasks.find((t) => t.id === taskId);
     if (!task || task.status === newStatus) return;
 
-    await updateTaskStatus(taskId, newStatus);
+    // Optimistic update: move the task to the new column immediately
+    const previousTasks = localTasks;
+    setLocalTasks((prev) =>
+      prev.map((t) => (t.id === taskId ? { ...t, status: newStatus } : t))
+    );
+
+    // Perform the server update; revert on error
+    const result = await updateTaskStatus(taskId, newStatus);
+    if (result && "error" in result) {
+      setLocalTasks(previousTasks);
+    }
   }
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {columns.map((column) => {
-        const columnTasks = tasks.filter((t) => t.status === column.id);
+        const columnTasks = localTasks.filter((t) => t.status === column.id);
 
         return (
           <div

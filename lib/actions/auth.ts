@@ -25,6 +25,12 @@ export async function signUp(
     return { error: "All fields are required." };
   }
 
+  // Validate email format
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return { error: "Please enter a valid email address." };
+  }
+
   if (password.length < 6) {
     return { error: "Password must be at least 6 characters." };
   }

@@ -27,8 +27,36 @@ export function TiptapEditor({
   );
   const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const titleTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingContentRef = useRef<string | null>(null);
+  const pendingTitleRef = useRef<string | null>(null);
+  const documentIdRef = useRef(documentId);
 
   const parsedContent = initialContent ? JSON.parse(initialContent) : undefined;
+
+  const flushPendingSaves = useCallback(() => {
+    if (saveTimeoutRef.current) {
+      clearTimeout(saveTimeoutRef.current);
+      saveTimeoutRef.current = null;
+    }
+    if (titleTimeoutRef.current) {
+      clearTimeout(titleTimeoutRef.current);
+      titleTimeoutRef.current = null;
+    }
+
+    const contentToSave = pendingContentRef.current;
+    const titleToSave = pendingTitleRef.current;
+
+    if (contentToSave !== null || titleToSave !== null) {
+      const data: { content?: string; title?: string } = {};
+      if (contentToSave !== null) data.content = contentToSave;
+      if (titleToSave !== null) data.title = titleToSave || "Untitled";
+
+      updateDocument(documentIdRef.current, data);
+
+      pendingContentRef.current = null;
+      pendingTitleRef.current = null;
+    }
+  }, []);
 
   const editor = useEditor({
     extensions: [
@@ -59,12 +87,15 @@ export function TiptapEditor({
 
   const debouncedSaveContent = useCallback(
     (content: string) => {
+      pendingContentRef.current = content;
+
       if (saveTimeoutRef.current) {
         clearTimeout(saveTimeoutRef.current);
       }
 
       saveTimeoutRef.current = setTimeout(async () => {
         setSaveStatus("saving");
+        pendingContentRef.current = null;
         await updateDocument(documentId, { content });
         setSaveStatus("saved");
       }, 1500);
@@ -76,6 +107,7 @@ export function TiptapEditor({
     (newTitle: string) => {
       setTitle(newTitle);
       setSaveStatus("unsaved");
+      pendingTitleRef.current = newTitle;
 
       if (titleTimeoutRef.current) {
         clearTimeout(titleTimeoutRef.current);
@@ -83,6 +115,7 @@ export function TiptapEditor({
 
       titleTimeoutRef.current = setTimeout(async () => {
         setSaveStatus("saving");
+        pendingTitleRef.current = null;
         await updateDocument(documentId, { title: newTitle || "Untitled" });
         setSaveStatus("saved");
       }, 1500);
@@ -90,16 +123,27 @@ export function TiptapEditor({
     [documentId]
   );
 
+  // Flush pending saves on unmount (navigation)
   useEffect(() => {
     return () => {
-      if (saveTimeoutRef.current) {
-        clearTimeout(saveTimeoutRef.current);
-      }
-      if (titleTimeoutRef.current) {
-        clearTimeout(titleTimeoutRef.current);
+      flushPendingSaves();
+    };
+  }, [flushPendingSaves]);
+
+  // Warn user about unsaved changes on browser close/refresh
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (pendingContentRef.current !== null || pendingTitleRef.current !== null) {
+        flushPendingSaves();
+        e.preventDefault();
       }
     };
-  }, []);
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
+  }, [flushPendingSaves]);
 
   return (
     <div className="flex flex-col rounded-lg border bg-background">
