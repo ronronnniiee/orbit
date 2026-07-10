@@ -104,21 +104,17 @@ export function TaskListView({ tasks, onEditTask }: TaskListViewProps) {
     });
   }, [tasks, sortField, sortDirection]);
 
-  const SortButton = ({
-    field,
-    children,
-  }: {
-    field: SortField;
-    children: React.ReactNode;
-  }) => (
-    <button
-      onClick={() => handleSort(field)}
-      className="flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
-    >
-      {children}
-      <ArrowUpDown className="h-3 w-3" />
-    </button>
-  );
+  function renderSortButton(field: SortField, label: React.ReactNode) {
+    return (
+      <button
+        onClick={() => handleSort(field)}
+        className="flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+      >
+        {label}
+        <ArrowUpDown className="h-3 w-3" />
+      </button>
+    );
+  }
 
   if (tasks.length === 0) {
     return (
@@ -131,10 +127,10 @@ export function TaskListView({ tasks, onEditTask }: TaskListViewProps) {
   return (
     <div className="rounded-lg border">
       <div className="grid grid-cols-[1fr_100px_90px_100px_120px] gap-2 px-4 py-2 border-b bg-muted/50 text-xs">
-        <SortButton field="title">Title</SortButton>
-        <SortButton field="status">Status</SortButton>
-        <SortButton field="priority">Priority</SortButton>
-        <SortButton field="dueDate">Due Date</SortButton>
+        {renderSortButton("title", "Title")}
+        {renderSortButton("status", "Status")}
+        {renderSortButton("priority", "Priority")}
+        {renderSortButton("dueDate", "Due Date")}
         <span className="text-xs font-medium text-muted-foreground">
           Assignee
         </span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState, useEffect } from "react";
+import { useActionState, useState } from "react";
 import { createWorkspace, type WorkspaceState } from "@/lib/actions/workspace";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,17 +26,23 @@ import { Plus } from "lucide-react";
 const initialState: WorkspaceState = {};
 
 export function CreateWorkspaceDialog() {
-  const [state, formAction, isPending] = useActionState(
-    createWorkspace,
-    initialState
-  );
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    if (state.success) {
+  async function handleCreateWorkspace(
+    prevState: WorkspaceState,
+    formData: FormData
+  ): Promise<WorkspaceState> {
+    const result = await createWorkspace(prevState, formData);
+    if (result.success) {
       setOpen(false);
     }
-  }, [state.success]);
+    return result;
+  }
+
+  const [state, formAction, isPending] = useActionState(
+    handleCreateWorkspace,
+    initialState
+  );
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
