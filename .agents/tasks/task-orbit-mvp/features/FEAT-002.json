@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Implement authentication UI (landing page, sign-up page, sign-in page) and the signup server action that creates users with hashed passwords. Implement the auth layout group.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Create app/(auth)/layout.tsx - centered layout for auth pages with minimal styling",
     "Create app/(auth)/login/page.tsx - login form with email/password fields, submit calls signIn('credentials'), link to signup, error handling for invalid credentials",
@@ -24,5 +24,5 @@
     "Run: export NVM_DIR=/root/.nvm && . $NVM_DIR/nvm.sh && nvm use 22 && cd /projects/sandbox/orbit && npm run build"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "Build passes. Next.js 16 shows a deprecation warning about middleware file convention (recommends 'proxy' instead) but it still works. Used useActionState (React 19) for form handling. Auth server actions use redirect() after successful login. The signIn function is called server-side with redirect:false, then redirect() is called manually to /dashboard."
 }
