@@ -2,7 +2,7 @@
   "id": "FEAT-003",
   "type": "feat",
   "description": "Implement the dashboard layout (sidebar navigation, header with user menu) and dashboard page showing user's workspaces, recent documents, and upcoming tasks. Implement workspace creation with type selection.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create app/(dashboard)/layout.tsx - protected layout with sidebar navigation (Dashboard, Workspaces links) and top header showing user name/avatar with sign-out dropdown",
     "Create components/dashboard/sidebar.tsx - sidebar component with navigation links, workspace list",
