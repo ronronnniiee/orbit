@@ -1,36 +1,133 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Orbit
 
-## Getting Started
+A workspace platform for students built with Next.js 16, React 19, Prisma, and Auth.js v5. Supports personal, group, and organization workspaces with rich text documents, task management (Kanban/List views), and a calendar.
 
-First, run the development server:
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4
+- **Database:** PostgreSQL (Neon) via Prisma ORM
+- **Authentication:** Auth.js v5 (credentials provider)
+- **Editor:** Tiptap (rich text)
+- **UI Components:** shadcn/ui + Radix UI
+
+## Local Development
+
+### Prerequisites
+
+- Node.js 22+
+- A PostgreSQL database (recommended: [Neon](https://neon.tech) free tier, or a local PostgreSQL instance)
+
+### Setup
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/ronronnniiee/orbit.git
+cd orbit
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Create a `.env` file based on `.env.example`:
+
+```bash
+cp .env.example .env
+```
+
+4. Update `.env` with your database connection string and auth secret:
+
+```env
+DATABASE_URL="postgresql://user:password@host/dbname?sslmode=require"
+AUTH_SECRET="generate-a-secret-with-openssl-rand-base64-32"
+AUTH_TRUST_HOST=true
+```
+
+To generate an auth secret:
+
+```bash
+openssl rand -base64 32
+```
+
+5. Push the database schema:
+
+```bash
+npx prisma db push
+```
+
+6. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deployment on Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Set Up a Neon Database
 
-## Learn More
+1. Create a free account at [neon.tech](https://neon.tech)
+2. Create a new project and database
+3. Copy the connection string (it looks like `postgresql://user:pass@ep-xxx.region.aws.neon.tech/dbname?sslmode=require`)
 
-To learn more about Next.js, take a look at the following resources:
+### 2. Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push your code to GitHub
+2. Import the repository on [Vercel](https://vercel.com/new)
+3. Add the following environment variables in Vercel's project settings:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Value |
+|----------|-------|
+| `DATABASE_URL` | Your Neon PostgreSQL connection string |
+| `AUTH_SECRET` | A random secret (use `openssl rand -base64 32`) |
+| `AUTH_TRUST_HOST` | `true` |
 
-## Deploy on Vercel
+4. Deploy the project
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3. Initialize the Database
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+After the first deployment, run the Prisma migration against your Neon database:
+
+```bash
+DATABASE_URL="your-neon-connection-string" npx prisma db push
+```
+
+Or use the Neon dashboard SQL editor to run the generated SQL from `npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script`.
+
+### Build Configuration
+
+The build script automatically generates the Prisma client before building:
+
+```json
+"build": "prisma generate && next build"
+```
+
+A `postinstall` script also ensures the Prisma client is generated after `npm install`:
+
+```json
+"postinstall": "prisma generate"
+```
+
+## Project Structure
+
+```
+orbit/
+├── app/                    # Next.js App Router pages and layouts
+│   ├── (auth)/            # Authentication pages (login, signup)
+│   ├── (dashboard)/       # Protected dashboard pages
+│   └── api/               # API routes
+├── components/            # Shared UI components
+├── lib/                   # Utilities (auth config, prisma client, etc.)
+├── prisma/                # Prisma schema and migrations
+└── public/                # Static assets
+```
+
+## License
+
+Private project.
