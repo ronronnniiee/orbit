@@ -1,0 +1,35 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Implement the dashboard layout (sidebar navigation, header with user menu) and dashboard page showing user's workspaces, recent documents, and upcoming tasks. Implement workspace creation with type selection.",
+  "status": "pending",
+  "steps": [
+    "Create app/(dashboard)/layout.tsx - protected layout with sidebar navigation (Dashboard, Workspaces links) and top header showing user name/avatar with sign-out dropdown",
+    "Create components/dashboard/sidebar.tsx - sidebar component with navigation links, workspace list",
+    "Create components/dashboard/header.tsx - header with user menu (avatar, name, sign-out button)",
+    "Create components/ui/avatar.tsx, components/ui/dropdown-menu.tsx, components/ui/dialog.tsx, components/ui/select.tsx, components/ui/separator.tsx, components/ui/badge.tsx - shadcn/ui components needed",
+    "Create app/(dashboard)/dashboard/page.tsx - dashboard showing: greeting, workspace cards grid, recent documents list (last 5), upcoming tasks list (next 7 days)",
+    "Create lib/actions/workspace.ts - server actions: createWorkspace (name, type, auto-add creator as ADMIN member), getWorkspaces (user's workspaces), getWorkspaceById",
+    "Create app/(dashboard)/workspaces/page.tsx - list all user workspaces with create button",
+    "Create components/workspace/create-workspace-dialog.tsx - dialog/modal for creating workspace with name input and type selector (Personal/Group/Organization)",
+    "Create app/(dashboard)/workspaces/[workspaceId]/layout.tsx - workspace-level layout with workspace name in header and sub-navigation (Documents, Tasks, Calendar)",
+    "Create app/(dashboard)/workspaces/[workspaceId]/page.tsx - workspace overview showing recent activity, document count, task stats",
+    "Implement workspace access control in the workspace layout - verify current user is a member, redirect to /dashboard if not",
+    "Create lib/actions/dashboard.ts - server actions: getRecentDocuments, getUpcomingTasks for dashboard page"
+  ],
+  "acceptance_criteria": [
+    "Authenticated users see the dashboard at /dashboard with sidebar and header",
+    "Dashboard shows workspaces, recent documents, upcoming tasks sections",
+    "Users can create a workspace by selecting name and type",
+    "Workspace creator is automatically added as ADMIN member",
+    "Workspace pages are accessible only to members",
+    "Non-members are redirected away from workspace pages",
+    "Sidebar shows list of user's workspaces with links",
+    "npm run build passes"
+  ],
+  "verification": [
+    "Run: export NVM_DIR=/root/.nvm && . $NVM_DIR/nvm.sh && nvm use 22 && cd /projects/sandbox/orbit && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

@@ -1,0 +1,35 @@
+{
+  "id": "FEAT-001",
+  "type": "chore",
+  "description": "Install all dependencies, set up Prisma with SQLite, configure Auth.js v5, initialize shadcn/ui, and establish the project foundation (folder structure, utility files, base configuration).",
+  "status": "in_progress",
+  "steps": [
+    "Install core dependencies: next-auth@beta @auth/prisma-adapter prisma @prisma/client bcryptjs @types/bcryptjs",
+    "Install UI dependencies: @radix-ui/react-slot @radix-ui/react-dialog @radix-ui/react-dropdown-menu @radix-ui/react-select @radix-ui/react-label @radix-ui/react-tabs @radix-ui/react-avatar @radix-ui/react-separator @radix-ui/react-popover class-variance-authority clsx tailwind-merge lucide-react",
+    "Install editor and calendar dependencies: @tiptap/react @tiptap/starter-kit @tiptap/extension-placeholder @tiptap/extension-task-list @tiptap/extension-task-item @tiptap/extension-code-block @tiptap/pm date-fns",
+    "Create lib/utils.ts with cn() utility (clsx + tailwind-merge)",
+    "Create prisma/schema.prisma with full schema: User, Workspace, WorkspaceMember, Document, Task models. Use SQLite provider. Include enums for WorkspaceType (PERSONAL/GROUP/ORGANIZATION), MemberRole (ADMIN/OFFICER/MEMBER), TaskStatus (TODO/IN_PROGRESS/DONE), TaskPriority (LOW/MEDIUM/HIGH)",
+    "Run npx prisma generate and npx prisma db push to create the SQLite database",
+    "Create lib/prisma.ts - singleton Prisma client instance",
+    "Create auth.ts at project root - Auth.js v5 configuration with CredentialsProvider, bcrypt password verification, session strategy 'jwt', callbacks for session/jwt to include user id",
+    "Create middleware.ts at project root - protect all routes except /, /login, /signup, /api/auth/**",
+    "Create app/api/auth/[...nextauth]/route.ts - Auth.js route handler",
+    "Set up .env file with AUTH_SECRET (generate a random string), DATABASE_URL='file:./dev.db'",
+    "Update app/globals.css to include shadcn/ui CSS variables and dark mode support with proper Tailwind v4 syntax",
+    "Create components/ui/button.tsx, components/ui/input.tsx, components/ui/label.tsx, components/ui/card.tsx - core shadcn/ui components adapted for Tailwind v4",
+    "Verify npm run build passes"
+  ],
+  "acceptance_criteria": [
+    "npm install completes without errors",
+    "npx prisma generate succeeds and creates the Prisma client",
+    "npx prisma db push creates the SQLite database at prisma/dev.db",
+    "npm run build passes without TypeScript or compilation errors",
+    "Auth.js configuration exports auth, signIn, signOut, handlers",
+    "Middleware correctly protects routes (all except landing, login, signup, auth API)"
+  ],
+  "verification": [
+    "Run: export NVM_DIR=/root/.nvm && . $NVM_DIR/nvm.sh && nvm use 22 && cd /projects/sandbox/orbit && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

@@ -1,0 +1,25 @@
+{
+  "project_type": "Next.js 16 App Router with React 19, TypeScript, Tailwind CSS 4",
+  "language": "TypeScript",
+  "build_system": "npm with Next.js CLI. Node.js 22 via NVM (source /root/.nvm/nvm.sh && nvm use 22)",
+  "test_framework": "No test framework configured yet. Build validation via npm run build.",
+  "build_command": "export NVM_DIR=/root/.nvm && . $NVM_DIR/nvm.sh && nvm use 22 && cd /projects/sandbox/orbit && npm run build",
+  "test_command": "export NVM_DIR=/root/.nvm && . $NVM_DIR/nvm.sh && nvm use 22 && cd /projects/sandbox/orbit && npm run build",
+  "verification_instructions": "1. Run npm install to install dependencies. 2. Run npx prisma generate to generate Prisma client. 3. Run npm run build to verify the app compiles without errors.",
+  "snapshot_or_generated_files": "prisma/dev.db (SQLite database, gitignored), node_modules/.prisma/client (generated Prisma client, gitignored)",
+  "setup_instructions": "export NVM_DIR=/root/.nvm && . $NVM_DIR/nvm.sh && nvm use 22 && cd /projects/sandbox/orbit && npm install && npx prisma generate && npx prisma db push",
+  "environment_constraints": "Node.js available via NVM only (must source /root/.nvm/nvm.sh && nvm use 22 before any node/npm commands). OPEN_INTERNET network - can install any npm packages. No Docker needed - using SQLite for DB.",
+  "contribution_requirements": "AGENTS.md says Next.js 16 may have breaking changes from training data. Check node_modules/next/dist/docs/ for updated docs if available (currently not present - node_modules not installed yet).",
+  "key_patterns": "App Router with layout.tsx pattern. Tailwind CSS 4 with @import 'tailwindcss' and @theme inline block in globals.css. PostCSS with @tailwindcss/postcss plugin. Path alias @/* maps to project root. Geist font family.",
+  "relevant_files": [
+    "app/layout.tsx",
+    "app/page.tsx",
+    "app/globals.css",
+    "next.config.ts",
+    "tsconfig.json",
+    "postcss.config.mjs",
+    "eslint.config.mjs",
+    "package.json"
+  ],
+  "directory_structure": "Standard Next.js App Router: app/ for pages and layouts, public/ for static assets. Will add: prisma/ for schema, lib/ for utilities, components/ for shared components, app/(auth)/ for auth pages, app/(dashboard)/ for protected pages."
+}
