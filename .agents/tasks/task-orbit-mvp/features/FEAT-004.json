@@ -2,7 +2,7 @@
   "id": "FEAT-004",
   "type": "feat",
   "description": "Implement the Documents/Notes feature with Tiptap rich text editor, document CRUD operations, and auto-save functionality.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Create components/editor/tiptap-editor.tsx - client component wrapping Tiptap with extensions: StarterKit (headings, bold, italic, bullet list, code block), TaskList, TaskItem (checklists), Placeholder. Include a toolbar with formatting buttons.",
     "Create components/editor/toolbar.tsx - editor toolbar with buttons for: heading levels (H1, H2, H3), bold, italic, bullet list, ordered list, code block, task list. Use lucide-react icons.",
@@ -27,5 +27,5 @@
     "Run: export NVM_DIR=/root/.nvm && . $NVM_DIR/nvm.sh && nvm use 22 && cd /projects/sandbox/orbit && npm run build"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "Build passes. Tiptap editor uses StarterKit (with codeBlock disabled in favor of standalone CodeBlock extension), Placeholder, TaskList, and TaskItem extensions. Auto-save uses debounced setTimeout (1.5s delay) calling updateDocument server action, with save status indicator (Saving.../Saved/Unsaved changes). Content stored as JSON string via editor.getJSON(). Document CRUD server actions verify workspace membership before operations. The deleteDocument action uses redirect() after deletion. Used eslint-disable for the JSON content extraction helper in document-card since Tiptap JSON structure is deeply nested with unknown types."
 }
