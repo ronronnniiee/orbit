@@ -1,0 +1,7 @@
+{
+  "task_id": "task-redesign-landing-page",
+  "task_description": "Redesign the Orbit landing page with a Notion-inspired, modern multi-section layout including: Hero, What is Orbit, Who is it for, Benefits, Testimonials (students), Contact information, and a polished Footer with proper navigation.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001"],
+  "blocked_reason": null
+}

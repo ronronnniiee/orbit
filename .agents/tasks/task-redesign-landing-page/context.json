@@ -1,0 +1,25 @@
+{
+  "project_type": "Next.js 16 app with React 19, Tailwind CSS 4, Radix UI components",
+  "language": "TypeScript",
+  "build_system": "bun (npm-compatible, node_modules in place). Use `eval \"$(mise activate bash)\"` before any bun/bunx commands.",
+  "test_framework": "No test framework configured - this is a frontend-only landing page change",
+  "build_command": "eval \"$(mise activate bash)\" && cd /projects/sandbox/orbit && bunx next build",
+  "test_command": "N/A - no tests for landing page",
+  "verification_instructions": "Run `eval \"$(mise activate bash)\" && cd /projects/sandbox/orbit && bunx next build` and confirm it exits cleanly with no errors",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "eval \"$(mise activate bash)\" && cd /projects/sandbox/orbit && bun install && bunx prisma generate",
+  "environment_constraints": "Node.js not directly available - must use `bun` via mise. Run `eval \"$(mise activate bash)\"` before all commands. No npm/npx available.",
+  "contribution_requirements": "AGENTS.md warns that Next.js 16 has breaking changes from training data. Check node_modules/next/dist/docs/ if needed.",
+  "key_patterns": "Uses @/ path alias for imports. UI components in components/ui/ follow shadcn/ui pattern with forwardRef, cn() utility, and CVA for variants. Tailwind CSS 4 with CSS variables for theming (hsl-based). lucide-react for icons. Page uses Server Components by default (no 'use client' on page.tsx).",
+  "relevant_files": [
+    "app/page.tsx",
+    "app/globals.css",
+    "app/layout.tsx",
+    "components/ui/button.tsx",
+    "components/ui/card.tsx",
+    "components/ui/badge.tsx",
+    "components/ui/separator.tsx",
+    "lib/utils.ts"
+  ],
+  "directory_structure": "app/ - Next.js App Router pages and layouts. app/(auth)/ - login/signup. app/(dashboard)/ - main app. components/ui/ - reusable UI primitives. lib/ - utility functions. public/ - static assets (SVGs)."
+}
