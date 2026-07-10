@@ -7,7 +7,7 @@ A workspace platform for students built with Next.js 16, React 19, Prisma, and A
 - **Framework:** Next.js 16 (App Router)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS 4
-- **Database:** PostgreSQL (Neon) via Prisma ORM
+- **Database:** PostgreSQL (Supabase) via Prisma ORM
 - **Authentication:** Auth.js v5 (credentials provider)
 - **Editor:** Tiptap (rich text)
 - **UI Components:** shadcn/ui + Radix UI
@@ -17,7 +17,7 @@ A workspace platform for students built with Next.js 16, React 19, Prisma, and A
 ### Prerequisites
 
 - Node.js 22+
-- A PostgreSQL database (recommended: [Neon](https://neon.tech) free tier, or a local PostgreSQL instance)
+- A PostgreSQL database (recommended: [Supabase](https://supabase.com) free tier, or a local PostgreSQL instance)
 
 ### Setup
 
@@ -40,10 +40,11 @@ npm install
 cp .env.example .env
 ```
 
-4. Update `.env` with your database connection string and auth secret:
+4. Update `.env` with your Supabase connection strings and auth secret:
 
 ```env
-DATABASE_URL="postgresql://user:password@host/dbname?sslmode=require"
+DATABASE_URL="postgresql://postgres.[project-ref]:[password]@aws-0-[region].pooler.supabase.com:6543/postgres?pgbouncer=true"
+DIRECT_URL="postgresql://postgres.[project-ref]:[password]@aws-0-[region].pooler.supabase.com:5432/postgres"
 AUTH_SECRET="generate-a-secret-with-openssl-rand-base64-32"
 AUTH_TRUST_HOST=true
 ```
@@ -70,35 +71,45 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Deployment on Vercel
 
-### 1. Set Up a Neon Database
+### 1. Create a Supabase Project
 
-1. Create a free account at [neon.tech](https://neon.tech)
-2. Create a new project and database
-3. Copy the connection string (it looks like `postgresql://user:pass@ep-xxx.region.aws.neon.tech/dbname?sslmode=require`)
+- Go to [supabase.com](https://supabase.com) and create a free account
+- Create a new project (choose a region close to your Vercel deployment)
+- Wait for the project to finish provisioning
 
-### 2. Deploy to Vercel
+### 2. Get Your Database Connection Strings
 
-1. Push your code to GitHub
-2. Import the repository on [Vercel](https://vercel.com/new)
-3. Add the following environment variables in Vercel's project settings:
+- Go to **Project Settings > Database > Connection string**
+- Copy the **URI** tab connection string
+- For the pooled URL (DATABASE_URL): Use **Transaction** mode, port `6543`, append `?pgbouncer=true`
+- For the direct URL (DIRECT_URL): Use **Session** mode, port `5432`
+- Replace `[YOUR-PASSWORD]` with the password you set when creating the project
 
-| Variable | Value |
-|----------|-------|
-| `DATABASE_URL` | Your Neon PostgreSQL connection string |
-| `AUTH_SECRET` | A random secret (use `openssl rand -base64 32`) |
-| `AUTH_TRUST_HOST` | `true` |
+### 3. Set Environment Variables in Vercel
 
-4. Deploy the project
+In your Vercel project > Settings > Environment Variables, add:
 
-### 3. Initialize the Database
+- `DATABASE_URL` - the pooled connection string (port 6543, with `?pgbouncer=true`)
+- `DIRECT_URL` - the direct connection string (port 5432)
+- `AUTH_SECRET` - generate with `openssl rand -base64 32`
+- `AUTH_TRUST_HOST` - set to `true`
 
-After the first deployment, run the Prisma migration against your Neon database:
+### 4. Push the Database Schema
 
 ```bash
-DATABASE_URL="your-neon-connection-string" npx prisma db push
+npx prisma db push
 ```
 
-Or use the Neon dashboard SQL editor to run the generated SQL from `npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script`.
+### 5. Deploy
+
+Connect your GitHub repo to Vercel and deploy. The build script already handles `prisma generate`.
+
+### Local Development
+
+- Copy `.env.example` to `.env`
+- Fill in your Supabase connection strings (you can use the same project or create a separate dev project)
+- Run `npx prisma db push` to create tables
+- Run `npm run dev`
 
 ### Build Configuration
 
