@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
+  { label: "What is Orbit", href: "#what-is-orbit" },
   { label: "Features", href: "#features" },
   { label: "Who It's For", href: "#who-its-for" },
   { label: "Testimonials", href: "#testimonials" },
@@ -55,6 +56,7 @@ export function Header() {
           className="inline-flex items-center justify-center rounded-md p-2 text-muted-foreground hover:text-foreground md:hidden"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>

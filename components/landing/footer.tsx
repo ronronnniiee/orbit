@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Globe, Code2, MessageCircle } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import { socialLinks } from "@/lib/constants";
 
 const footerLinks = {
   Product: [
@@ -19,11 +19,6 @@ const footerLinks = {
     { label: "Contact", href: "#contact" },
   ],
 };
-
-const socialLinks = [
-  { icon: Globe, label: "Twitter", href: "https://twitter.com/orbitapp" },
-  { icon: Code2, label: "GitHub", href: "https://github.com/orbitapp" },
-];
 
 export function Footer() {
   return (
@@ -55,16 +50,6 @@ export function Footer() {
                   <link.icon className="h-4 w-4" />
                 </a>
               ))}
-              {/* Discord */}
-              <a
-                href="https://discord.gg/orbitapp"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-                aria-label="Discord"
-              >
-                <MessageCircle className="h-4 w-4" />
-              </a>
             </div>
           </div>
 

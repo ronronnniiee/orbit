@@ -44,7 +44,7 @@ export function Hero() {
           </div>
 
           {/* Visual element - abstract workspace mockup */}
-          <div className="relative mt-16 animate-fade-in-up">
+          <div className="relative mt-16 animate-fade-in-up" aria-hidden="true">
             <div className="mx-auto max-w-3xl rounded-xl border bg-card p-2 shadow-2xl">
               <div className="rounded-lg bg-muted/50 p-8">
                 <div className="flex items-center gap-2 mb-4">

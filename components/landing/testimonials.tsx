@@ -52,10 +52,10 @@ const testimonials = [
 ];
 
 const stats = [
-  { value: "10,000+", label: "Students" },
-  { value: "500+", label: "Universities" },
-  { value: "1M+", label: "Notes Created" },
-  { value: "99.9%", label: "Uptime" },
+  { value: "10,000+", label: "Students (goal)" },
+  { value: "500+", label: "Universities (goal)" },
+  { value: "1M+", label: "Notes Created (goal)" },
+  { value: "99.9%", label: "Uptime (target)" },
 ];
 
 export function Testimonials() {
@@ -64,10 +64,10 @@ export function Testimonials() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Loved by students everywhere
+            Join our growing community
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Join thousands of students who use Orbit to stay organized and achieve their goals.
+            See what students are saying about Orbit and be part of the journey.
           </p>
         </div>
 
