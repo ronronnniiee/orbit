@@ -1,0 +1,37 @@
+{
+  "id": "FEAT-005",
+  "type": "feat",
+  "description": "Implement Task Management with CRUD operations, Kanban board view, list view, and task detail editing. Implement Calendar view for tasks with due dates.",
+  "status": "completed",
+  "steps": [
+    "Create lib/actions/tasks.ts - server actions: createTask (workspaceId, title, description, priority, dueDate, assigneeId), updateTask (taskId, partial fields), deleteTask (taskId), getTasks (workspaceId with optional filters), updateTaskStatus (taskId, status - for drag and drop)",
+    "Create app/(dashboard)/workspaces/[workspaceId]/tasks/page.tsx - tasks page with toggle between Kanban and List views, create task button",
+    "Create components/tasks/kanban-board.tsx - three columns (To Do, In Progress, Done), each showing task cards. Implement drag-and-drop between columns using HTML5 drag and drop API (no external library needed for MVP).",
+    "Create components/tasks/task-list-view.tsx - table/list view of tasks showing title, status, priority, due date, assignee. Sortable by columns.",
+    "Create components/tasks/task-card.tsx - compact card for Kanban showing title, priority badge (color coded), due date, assignee avatar",
+    "Create components/tasks/create-task-dialog.tsx - dialog for creating tasks with fields: title, description (textarea), priority (select: Low/Medium/High), due date (date input), assignee (select from workspace members)",
+    "Create components/tasks/edit-task-dialog.tsx - dialog for editing task details, same fields as create plus status selector",
+    "Create components/ui/popover.tsx, components/ui/calendar.tsx (date picker component using date-fns) - for due date selection",
+    "Create app/(dashboard)/workspaces/[workspaceId]/calendar/page.tsx - month view calendar showing tasks on their due dates. Navigate between months. Click a date to see tasks for that day.",
+    "Create components/calendar/month-view.tsx - custom calendar grid component using date-fns for date calculations. Show task indicators on dates, highlight today.",
+    "Create components/calendar/day-tasks-panel.tsx - side panel or modal showing tasks for a selected date"
+  ],
+  "acceptance_criteria": [
+    "Users can create tasks with title, description, priority, due date, and assignee",
+    "Kanban board shows tasks in three columns by status",
+    "Drag-and-drop between Kanban columns updates task status",
+    "List view shows all tasks in a sortable table format",
+    "Users can edit task details (title, description, priority, status, due date, assignee)",
+    "Users can delete tasks",
+    "Calendar month view renders with task indicators on dates",
+    "Clicking a date on calendar shows tasks due that day",
+    "Month navigation (prev/next) works correctly",
+    "Priority is color-coded (e.g., red for High, yellow for Medium, green for Low)",
+    "npm run build passes"
+  ],
+  "verification": [
+    "Run: export NVM_DIR=/root/.nvm && . $NVM_DIR/nvm.sh && nvm use 22 && cd /projects/sandbox/orbit && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": "All task CRUD operations, Kanban board with HTML5 drag-and-drop, list view with sortable columns, create/edit dialogs, and calendar month view with day tasks panel implemented. Build passes cleanly. The TaskData interface serializes dates as ISO strings for client components. The Radix popover and custom calendar date picker components were created but the create/edit dialogs use native HTML date input for simplicity in MVP."
+}

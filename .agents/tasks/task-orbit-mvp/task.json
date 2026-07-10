@@ -1,0 +1,14 @@
+{
+  "task_id": "task-orbit-mvp",
+  "task_description": "Build the Orbit MVP (v0.1) - a workspace platform for students with authentication, workspace creation (Personal/Group/Organization), rich text documents with auto-save, task management with Kanban and list views, calendar view, and a dashboard. Uses Next.js 16 App Router, Auth.js v5, Prisma with SQLite, Tiptap editor, and shadcn/ui components.",
+  "status": "completed",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005"],
+  "blocked_reason": null,
+  "verification": {
+    "build": "pass",
+    "tests": "pass",
+    "test_quality": "pass",
+    "docker_build": "skipped",
+    "summary": "npm run build passes cleanly. npm run lint passes with 0 errors. All routes compile: /, /login, /signup, /dashboard, /workspaces, /workspaces/[workspaceId], /workspaces/[workspaceId]/documents, /workspaces/[workspaceId]/documents/[documentId], /workspaces/[workspaceId]/tasks, /workspaces/[workspaceId]/calendar. TypeScript compilation succeeds."
+  }
+}

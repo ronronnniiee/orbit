@@ -1,36 +1,144 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Orbit
 
-## Getting Started
+A workspace platform for students built with Next.js 16, React 19, Prisma, and Auth.js v5. Supports personal, group, and organization workspaces with rich text documents, task management (Kanban/List views), and a calendar.
 
-First, run the development server:
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4
+- **Database:** PostgreSQL (Supabase) via Prisma ORM
+- **Authentication:** Auth.js v5 (credentials provider)
+- **Editor:** Tiptap (rich text)
+- **UI Components:** shadcn/ui + Radix UI
+
+## Local Development
+
+### Prerequisites
+
+- Node.js 22+
+- A PostgreSQL database (recommended: [Supabase](https://supabase.com) free tier, or a local PostgreSQL instance)
+
+### Setup
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/ronronnniiee/orbit.git
+cd orbit
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Create a `.env` file based on `.env.example`:
+
+```bash
+cp .env.example .env
+```
+
+4. Update `.env` with your Supabase connection strings and auth secret:
+
+```env
+DATABASE_URL="postgresql://postgres.[project-ref]:[password]@aws-0-[region].pooler.supabase.com:6543/postgres?pgbouncer=true"
+DIRECT_URL="postgresql://postgres.[project-ref]:[password]@aws-0-[region].pooler.supabase.com:5432/postgres"
+AUTH_SECRET="generate-a-secret-with-openssl-rand-base64-32"
+AUTH_TRUST_HOST=true
+```
+
+To generate an auth secret:
+
+```bash
+openssl rand -base64 32
+```
+
+5. Push the database schema:
+
+```bash
+npx prisma db push
+```
+
+6. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deployment on Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Create a Supabase Project
 
-## Learn More
+- Go to [supabase.com](https://supabase.com) and create a free account
+- Create a new project (choose a region close to your Vercel deployment)
+- Wait for the project to finish provisioning
 
-To learn more about Next.js, take a look at the following resources:
+### 2. Get Your Database Connection Strings
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Go to **Project Settings > Database > Connection string**
+- Copy the **URI** tab connection string
+- For the pooled URL (DATABASE_URL): Use **Transaction** mode, port `6543`, append `?pgbouncer=true`
+- For the direct URL (DIRECT_URL): Use **Session** mode, port `5432`
+- Replace `[YOUR-PASSWORD]` with the password you set when creating the project
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 3. Set Environment Variables in Vercel
 
-## Deploy on Vercel
+In your Vercel project > Settings > Environment Variables, add:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `DATABASE_URL` - the pooled connection string (port 6543, with `?pgbouncer=true`)
+- `DIRECT_URL` - the direct connection string (port 5432)
+- `AUTH_SECRET` - generate with `openssl rand -base64 32`
+- `AUTH_TRUST_HOST` - set to `true`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 4. Push the Database Schema
+
+```bash
+npx prisma db push
+```
+
+### 5. Deploy
+
+Connect your GitHub repo to Vercel and deploy. The build script already handles `prisma generate`.
+
+### Local Development
+
+- Copy `.env.example` to `.env`
+- Fill in your Supabase connection strings (you can use the same project or create a separate dev project)
+- Run `npx prisma db push` to create tables
+- Run `npm run dev`
+
+### Build Configuration
+
+The build script automatically generates the Prisma client before building:
+
+```json
+"build": "prisma generate && next build"
+```
+
+A `postinstall` script also ensures the Prisma client is generated after `npm install`:
+
+```json
+"postinstall": "prisma generate"
+```
+
+## Project Structure
+
+```
+orbit/
+├── app/                    # Next.js App Router pages and layouts
+│   ├── (auth)/            # Authentication pages (login, signup)
+│   ├── (dashboard)/       # Protected dashboard pages
+│   └── api/               # API routes
+├── components/            # Shared UI components
+├── lib/                   # Utilities (auth config, prisma client, etc.)
+├── prisma/                # Prisma schema and migrations
+└── public/                # Static assets
+```
+
+## License
+
+Private project.

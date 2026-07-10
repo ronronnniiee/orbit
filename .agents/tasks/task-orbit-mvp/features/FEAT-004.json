@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Implement the Documents/Notes feature with Tiptap rich text editor, document CRUD operations, and auto-save functionality.",
+  "status": "completed",
+  "steps": [
+    "Create components/editor/tiptap-editor.tsx - client component wrapping Tiptap with extensions: StarterKit (headings, bold, italic, bullet list, code block), TaskList, TaskItem (checklists), Placeholder. Include a toolbar with formatting buttons.",
+    "Create components/editor/toolbar.tsx - editor toolbar with buttons for: heading levels (H1, H2, H3), bold, italic, bullet list, ordered list, code block, task list. Use lucide-react icons.",
+    "Create lib/actions/documents.ts - server actions: createDocument (workspaceId, title), updateDocument (documentId, title, content as JSON), deleteDocument (documentId), getDocuments (workspaceId), getDocumentById (documentId with workspace access check)",
+    "Create app/(dashboard)/workspaces/[workspaceId]/documents/page.tsx - list documents in workspace with create button, show title and last updated date, link to edit",
+    "Create app/(dashboard)/workspaces/[workspaceId]/documents/[documentId]/page.tsx - document editor page with title input and Tiptap editor, auto-save on content change (debounced, 1-2 second delay)",
+    "Create components/documents/document-card.tsx - card component for document list showing title, excerpt, last updated",
+    "Create components/documents/create-document-button.tsx - button that creates a new document and navigates to editor",
+    "Implement auto-save: use useEffect with debounce to call updateDocument server action when editor content changes. Show save status indicator (Saving.../Saved)."
+  ],
+  "acceptance_criteria": [
+    "Users can create new documents in a workspace",
+    "Tiptap editor renders with full toolbar (headings, bold, italic, lists, code, checklist)",
+    "Content auto-saves after user stops typing (debounced)",
+    "Save status indicator shows current state (Saving/Saved)",
+    "Documents list page shows all workspace documents",
+    "Users can delete documents",
+    "Document content persists as JSON in the database",
+    "npm run build passes"
+  ],
+  "verification": [
+    "Run: export NVM_DIR=/root/.nvm && . $NVM_DIR/nvm.sh && nvm use 22 && cd /projects/sandbox/orbit && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": "Build passes. Tiptap editor uses StarterKit (with codeBlock disabled in favor of standalone CodeBlock extension), Placeholder, TaskList, and TaskItem extensions. Auto-save uses debounced setTimeout (1.5s delay) calling updateDocument server action, with save status indicator (Saving.../Saved/Unsaved changes). Content stored as JSON string via editor.getJSON(). Document CRUD server actions verify workspace membership before operations. The deleteDocument action uses redirect() after deletion. Used eslint-disable for the JSON content extraction helper in document-card since Tiptap JSON structure is deeply nested with unknown types."
+}
