@@ -2,7 +2,7 @@
   "id": "FEAT-004",
   "type": "feat",
   "description": "Implement the Documents/Notes feature with Tiptap rich text editor, document CRUD operations, and auto-save functionality.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create components/editor/tiptap-editor.tsx - client component wrapping Tiptap with extensions: StarterKit (headings, bold, italic, bullet list, code block), TaskList, TaskItem (checklists), Placeholder. Include a toolbar with formatting buttons.",
     "Create components/editor/toolbar.tsx - editor toolbar with buttons for: heading levels (H1, H2, H3), bold, italic, bullet list, ordered list, code block, task list. Use lucide-react icons.",
