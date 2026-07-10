@@ -1,0 +1,34 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Redesign the landing page (app/page.tsx) with a Notion-inspired, modern, polished multi-section layout. Create reusable landing page components in a new components/landing/ directory. The page must include: Header/Navigation, Hero section, What is Orbit section, Who is it for section, Benefits/Features section, Users/Social proof section (students), Contact information section, and a polished Footer.",
+  "status": "completed",
+  "steps": [
+    "Create a new directory components/landing/ for landing page specific components",
+    "Create components/landing/header.tsx - A clean fixed/sticky navigation bar with Orbit logo/wordmark on the left, navigation links in the center (Features, Who It's For, Testimonials, Contact), and CTA buttons (Sign In, Get Started) on the right. Follow the Button component pattern from components/ui/button.tsx.",
+    "Create components/landing/hero.tsx - A bold hero section inspired by Notion's landing page: large headline ('Your adaptive workspace for learning'), compelling subheadline explaining what Orbit does, primary CTA button ('Get Started Free'), secondary CTA ('Learn More' or 'See how it works'), and an abstract visual/illustration below using CSS/SVG shapes or a gradient background element. Use large typography (text-5xl to text-7xl) with tight tracking.",
+    "Create components/landing/what-is-orbit.tsx - A section explaining what Orbit is: an adaptive workspace that combines notes, tasks, and calendar into one platform. Include 3 visual cards or columns showing the core pillars (Notes/Documents, Task Management, Calendar). Use icons from lucide-react (FileText, CheckSquare, Calendar).",
+    "Create components/landing/who-is-it-for.tsx - A section describing the target audience: students (individual learners, study groups, student organizations). Show 3 persona cards: Solo Learner, Study Groups, Student Organizations. Each with an icon, title, and description of how Orbit adapts to their needs.",
+    "Create components/landing/benefits.tsx - A features/benefits grid section with 6 benefits: Smart Workspaces (adapts to context), Rich Documents (powerful editor), Task Management (priorities, deadlines, kanban), Calendar View (upcoming deadlines at a glance), Dashboard (overview of everything), Context Adaptive UI (interface changes based on solo/group/org). Each benefit should have an icon from lucide-react, a title, and a short description. Use a 2-column or 3-column responsive grid.",
+    "Create components/landing/testimonials.tsx - A social proof section showing student users. Create 4-6 fictional student testimonials with name, university/course, avatar placeholder (using initials with colored backgrounds), and a quote about how Orbit helps them. Include a stat banner (e.g., '10,000+ students', '500+ universities', '1M+ notes created').",
+    "Create components/landing/contact.tsx - A contact section with: email (hello@orbitapp.com), social media links (Twitter, GitHub, Discord - using lucide-react icons), and a simple contact form layout (Name, Email, Message fields using the existing Input component from components/ui/input.tsx, and a Submit button).",
+    "Create components/landing/footer.tsx - A polished footer with: Orbit logo/wordmark, navigation columns (Product: Features/Pricing/Download, Resources: Blog/Help Center/Community, Company: About/Careers/Contact), social media icons, and a copyright line.",
+    "Rewrite app/page.tsx to compose all the landing page components together. Import and render: Header, Hero, WhatIsOrbit, WhoIsItFor, Benefits, Testimonials, Contact, Footer. Add smooth scroll behavior and section IDs for navigation anchors. Keep this as a Server Component (no 'use client').",
+    "Add CSS animations to app/globals.css for subtle entrance animations (fade-in-up) that can be applied via Tailwind utility classes using @keyframes and the animation property."
+  ],
+  "acceptance_criteria": [
+    "The page builds successfully with `bunx next build` (no TypeScript or build errors)",
+    "The page has all 8 sections: Header, Hero, What is Orbit, Who is it for, Benefits, Testimonials, Contact, Footer",
+    "All sections use proper responsive design (mobile-first with sm:, md:, lg: breakpoints)",
+    "Navigation links use anchor hrefs (#features, #testimonials, etc.) that correspond to section IDs",
+    "The page uses existing UI components (Button, Card, Badge, Input, Separator) where appropriate",
+    "Icons are imported from lucide-react",
+    "The design follows a clean, modern Notion-inspired aesthetic with generous whitespace, clear typography hierarchy, and subtle animations",
+    "All components are properly typed with TypeScript"
+  ],
+  "verification": [
+    "Run `eval \"$(mise activate bash)\" && cd /projects/sandbox/orbit && bunx next build` and confirm it exits with code 0"
+  ],
+  "blocked_reason": null,
+  "findings": "lucide-react v1.24.0 does not export Twitter or Github icons (brand icons removed). Used Globe for Twitter, Code2 for GitHub, MessageCircle for Discord as replacements. worker_threads warnings from Bun are non-fatal and can be ignored."
+}
